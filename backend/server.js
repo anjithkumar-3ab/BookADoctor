@@ -16,7 +16,7 @@ connectCloudinary()
 // middlewares
 app.use(express.json())
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://localhost:5174', 'https://admin.bookadoctor.app', 'https://bookadoctor.app'],
+  origin: [/^https?:\/\/localhost:\d+$/, 'https://admin.bookadoctor.app', 'https://bookadoctor.app'],
   credentials: true
 }))
 

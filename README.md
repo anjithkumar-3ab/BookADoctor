@@ -14,7 +14,7 @@
 
 ### 1. Three-Level Authentication
 
-- **Patient Login**: 
+- **Patient Login**:
   - Patients can sign up, log in, and book appointments with doctors.
   - Manage appointments (view, cancel, or reschedule).
   - Secure online payment options available (cash, Stripe, Razorpay).
@@ -115,12 +115,14 @@
 To set up and run this project locally:
 
 1. **Clone the Repository**:
+
    ```bash
    git clone https://github.com/your-username/bookadoctor.git
    cd bookadoctor
    ```
 
 2. **Install Dependencies**:
+
    ```bash
    npm install
    cd client
@@ -128,7 +130,9 @@ To set up and run this project locally:
    ```
 
 3. **Environment Variables**:
+
    - Create a `.env` file in the root directory and add the following:
+
      ```env
      MONGO_URI=your_mongodb_connection_string
      JWT_SECRET=your_jwt_secret
@@ -137,6 +141,7 @@ To set up and run this project locally:
      ```
 
 4. **Run the Application**:
+
    ```bash
    npm run dev
    ```
@@ -161,10 +166,8 @@ bookadoctor/
 
 We welcome contributions! Please feel free to submit issues, fork the repository, and open pull requests.
 
-
 ## 🌟 Acknowledgements
 
 - Thanks to the developers and contributors of MongoDB, Express.js, React.js, Node.js, Stripe, and Razorpay for their fantastic tools and libraries.
 
 ---
-

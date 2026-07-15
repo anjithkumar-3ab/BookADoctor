@@ -25,28 +25,47 @@ const Doctors = () => {
   }, [doctors, speciality])
 
   return (
-    <div>
-      <p className='text-gray-600'>Browse through the doctors specialist.</p>
-      <div className='flex flex-col sm:flex-row items-start gap-5 mt-5'>
-        <button onClick={() => setShowFilter(!showFilter)} className={`py-1 px-3 border rounded text-sm  transition-all sm:hidden ${showFilter ? 'bg-primary text-white' : ''}`}>Filters</button>
-        <div className={`flex-col gap-4 text-sm text-gray-600 ${showFilter ? 'flex' : 'hidden sm:flex'}`}>
-          <p onClick={() => speciality === 'General physician' ? navigate('/doctors') : navigate('/doctors/General physician')} className={`w-[94vw] sm:w-auto pl-3 py-1.5 pr-16 border border-gray-300 rounded transition-all cursor-pointer ${speciality === 'General physician' ? 'bg-[#E2E5FF] text-black ' : ''}`}>General physician</p>
-          <p onClick={() => speciality === 'Gynecologist' ? navigate('/doctors') : navigate('/doctors/Gynecologist')} className={`w-[94vw] sm:w-auto pl-3 py-1.5 pr-16 border border-gray-300 rounded transition-all cursor-pointer ${speciality === 'Gynecologist' ? 'bg-[#E2E5FF] text-black ' : ''}`}>Gynecologist</p>
-          <p onClick={() => speciality === 'Dermatologist' ? navigate('/doctors') : navigate('/doctors/Dermatologist')} className={`w-[94vw] sm:w-auto pl-3 py-1.5 pr-16 border border-gray-300 rounded transition-all cursor-pointer ${speciality === 'Dermatologist' ? 'bg-[#E2E5FF] text-black ' : ''}`}>Dermatologist</p>
-          <p onClick={() => speciality === 'Pediatricians' ? navigate('/doctors') : navigate('/doctors/Pediatricians')} className={`w-[94vw] sm:w-auto pl-3 py-1.5 pr-16 border border-gray-300 rounded transition-all cursor-pointer ${speciality === 'Pediatricians' ? 'bg-[#E2E5FF] text-black ' : ''}`}>Pediatricians</p>
-          <p onClick={() => speciality === 'Neurologist' ? navigate('/doctors') : navigate('/doctors/Neurologist')} className={`w-[94vw] sm:w-auto pl-3 py-1.5 pr-16 border border-gray-300 rounded transition-all cursor-pointer ${speciality === 'Neurologist' ? 'bg-[#E2E5FF] text-black ' : ''}`}>Neurologist</p>
-          <p onClick={() => speciality === 'Gastroenterologist' ? navigate('/doctors') : navigate('/doctors/Gastroenterologist')} className={`w-[94vw] sm:w-auto pl-3 py-1.5 pr-16 border border-gray-300 rounded transition-all cursor-pointer ${speciality === 'Gastroenterologist' ? 'bg-[#E2E5FF] text-black ' : ''}`}>Gastroenterologist</p>
+    <div className='space-y-6'>
+      <div>
+        <h1 className='text-2xl md:text-3xl font-bold text-slate-900 mb-2'>All Doctors</h1>
+        <p className='text-slate-600'>Browse through our network of specialists and find the perfect doctor for your needs.</p>
+      </div>
+      <div className='flex flex-col sm:flex-row items-start gap-5'>
+        <button onClick={() => setShowFilter(!showFilter)} className={`py-2.5 px-4 border rounded-lg text-sm font-medium transition-all sm:hidden ${showFilter ? 'bg-primary text-white border-primary' : 'border-gray-border'}`}>
+          {showFilter ? 'Hide' : 'Show'} Filters
+        </button>
+        <div className={`flex-col gap-3 text-sm ${showFilter ? 'flex' : 'hidden sm:flex'}`}>
+          {['General physician', 'Gynecologist', 'Dermatologist', 'Pediatricians', 'Neurologist', 'Gastroenterologist'].map((spec) => (
+            <p 
+              key={spec}
+              onClick={() => speciality === spec ? navigate('/doctors') : navigate(`/doctors/${spec}`)} 
+              className={`w-[94vw] sm:w-auto px-4 py-2.5 border rounded-lg transition-all cursor-pointer font-medium ${
+                speciality === spec 
+                  ? 'bg-primary-light text-primary border-primary' 
+                  : 'border-gray-border text-slate-700 hover:border-primary hover:bg-primary-light/30'
+              }`}
+            >
+              {spec}
+            </p>
+          ))}
         </div>
-        <div className='w-full grid grid-cols-auto gap-4 gap-y-6'>
+        <div className='w-full grid grid-cols-auto gap-5'>
           {filterDoc.map((item, index) => (
-            <div onClick={() => { navigate(`/appointment/${item._id}`); scrollTo(0, 0) }} className='border border-[#C9D8FF] rounded-xl overflow-hidden cursor-pointer hover:translate-y-[-10px] transition-all duration-500' key={index}>
-              <img className='bg-[#EAEFFF]' src={item.image} alt="" />
-              <div className='p-4'>
-                <div className={`flex items-center gap-2 text-sm text-center ${item.available ? 'text-green-500' : "text-gray-500"}`}>
-                  <p className={`w-2 h-2 rounded-full ${item.available ? 'bg-green-500' : "bg-gray-500"}`}></p><p>{item.available ? 'Available' : "Not Available"}</p>
+            <div 
+              onClick={() => { navigate(`/appointment/${item._id}`); scrollTo(0, 0) }} 
+              className='card hover:shadow-lg cursor-pointer overflow-hidden group' 
+              key={index}
+            >
+              <div className='relative overflow-hidden bg-primary-light h-52 mb-4 rounded-lg'>
+                <img className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-300' src={item.image} alt={item.name} />
+                <div className={`absolute top-3 right-3 flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold ${item.available ? 'bg-green-100 text-green-700' : "bg-gray-100 text-gray-600"}`}>
+                  <p className={`w-2 h-2 rounded-full ${item.available ? 'bg-green-500' : "bg-gray-500"}`}></p>
+                  <p>{item.available ? 'Available' : "Not Available"}</p>
                 </div>
-                <p className='text-[#262626] text-lg font-medium'>{item.name}</p>
-                <p className='text-[#5C5C5C] text-sm'>{item.speciality}</p>
+              </div>
+              <div className='space-y-2'>
+                <p className='text-slate-900 text-lg font-semibold group-hover:text-primary transition-colors'>{item.name}</p>
+                <p className='text-primary text-sm font-medium'>{item.speciality}</p>
               </div>
             </div>
           ))}
